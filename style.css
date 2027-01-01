@@ -658,3 +658,31 @@ p {
     display: none;
   }
 }
+.opened {
+  height: min(26vh, 240px);
+  margin-top: 12px;
+}
+.opened .lid {
+  transform: translate(15px, -43px) rotate(18deg);
+  animation: unbox 0.55s ease-out;
+}
+.opened > path {
+  animation: pop 0.65s;
+  filter: drop-shadow(0 0 6px #ffcf55);
+}
+@keyframes unbox {
+  from {
+    transform: none;
+  }
+  65% {
+    transform: translate(18px, -49px) rotate(23deg);
+  }
+}
+@keyframes gleam {
+  to {
+    filter: brightness(1.55) drop-shadow(0 0 9px white);
+  }
+}
+.glow {
+  animation-name: gleam;
+}

@@ -582,6 +582,21 @@ function App() {
                 {result && (
                   <div className="result" aria-live="polite">
                     {reward >= 0 && <Confetti />}
+                    {cat === 3 && (
+                      <svg
+                        className="opened"
+                        viewBox="-65 -88 130 130"
+                        aria-hidden="true"
+                      >
+                        <Icon n={3} />
+                        <path
+                          d="M0 -36L6 -23L21 -22L10 -11L13 3L0 -4L-13 3L-10 -11L-21 -22L-6 -23Z"
+                          fill="#ffcf55"
+                          stroke="#0c1731"
+                          strokeWidth="3"
+                        />
+                      </svg>
+                    )}
                     <p>
                       {reward === -1
                         ? t("Cubaan yang baik! +0 mata", "Good try! +0 points")

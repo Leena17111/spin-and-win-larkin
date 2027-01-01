@@ -41,12 +41,15 @@ export function Gift() {
   return (
     <>
       <path fill="#ff786b" d="M-23 -7H24V29H-23Z" />
-      <path
-        fill="#79f1df"
-        d="M0 -13C-36 -9 -22 -43 -7 -28L0 -15Q15 -44 22 -25Q25 -12 0 -13Z"
-      />
-      <rect x="-29" y="-13" width="58" height="15" rx="4" fill="#ff786b" />
-      <path fill="#79f1df" d="M-6 -13H6V29H-6Z" />
+      <path fill="#79f1df" d="M-6 -7H6V29H-6Z" />
+      <g className="lid">
+        <path
+          fill="#79f1df"
+          d="M0 -13C-36 -9 -22 -43 -7 -28L0 -15Q15 -44 22 -25Q25 -12 0 -13Z"
+        />
+        <rect x="-29" y="-13" width="58" height="15" rx="4" fill="#ff786b" />
+        <path fill="#79f1df" d="M-6 -13H6V2H-6Z" />
+      </g>
     </>
   );
 }
