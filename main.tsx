@@ -7,17 +7,14 @@ import {
   VolumeX,
   Maximize,
   Star,
-  Check,
-  X,
-  Eye,
-  EyeOff,
   Timer,
   RefreshCw,
   Trophy,
 } from "lucide-react";
 import "@fontsource/fredoka/latin-700.css";
 import "@fontsource/nunito/latin-800.css";
-import { quiz, acts } from "./data";
+import Challenge from "./Challenges";
+import { chats, apps } from "./data";
 import { Wheel, Cat, Icon, colors } from "./Art";
 import Scene, { objects, risks } from "./Scene";
 import "./style.css";
@@ -61,7 +58,7 @@ function deck(n: number) {
   return a;
 }
 function decks() {
-  return [deck(6), deck(quiz.length), deck(acts.length)];
+  return [deck(6), deck(chats.length), deck(apps.length)];
 }
 function Confetti() {
   return (
@@ -107,8 +104,8 @@ function App() {
     cat = index % 4;
   const labels = [
     t("Cari!", "Spot It!"),
-    t("Jawab Pantas!", "Quick Fire!"),
-    t("Lakonkan!", "Act It Out!"),
+    t("Kesan Scam!", "Red Flags!"),
+    t("Kunci App!", "App Lock!"),
     t("Nasib Baik!", "Lucky Spin!"),
   ];
   const rewards = [
@@ -186,7 +183,7 @@ function App() {
     }
   }, [phase]);
   function begin() {
-    let seconds = cat === 1 ? 10 : 20;
+    let seconds = 20;
     end.current = Date.now() + seconds * 1000;
     count(seconds);
     setPhase("play");
@@ -215,7 +212,7 @@ function App() {
   }
   useEffect(() => {
     if (!playing) return;
-    let last = cat === 1 ? 10 : 20;
+    let last = 20;
     let timer = setInterval(() => {
       const s = Math.max(0, Math.ceil((end.current - Date.now()) / 1000));
       if (s === last) return;
@@ -223,8 +220,7 @@ function App() {
       count(s);
       if (s <= 3) tone(s ? 700 : 350, 0.18);
       if (!s) {
-        if (cat === 0) award(-1);
-        else setPhase("judge");
+        award(-1);
       }
     }, 60);
     return () => clearInterval(timer);
@@ -256,18 +252,6 @@ function App() {
       {icon}
       {label}
     </button>
-  );
-  const judge = (
-    <div className="judge">
-      <button onClick={() => award(1)}>
-        <Check />
-        {cat === 1 ? t("Betul", "Correct") : t("Berjaya diteka", "Guessed")}
-      </button>
-      <button onClick={() => award(-1)}>
-        <X />
-        {cat === 1 ? t("Salah", "Incorrect") : t("Tidak diteka", "Not guessed")}
-      </button>
-    </div>
   );
   return (
     <>
@@ -447,9 +431,7 @@ function App() {
                     <Timer />
                     {time}
                     <div>
-                      <span
-                        style={{ width: time * (cat === 1 ? 10 : 5) + "%" }}
-                      />
+                      <span style={{ width: time * 5 + "%" }} />
                     </div>
                   </div>
                 )}
@@ -492,73 +474,33 @@ function App() {
                     )}
                   </>
                 )}
-                {cat === 1 &&
-                  !result &&
+                {(cat === 1 || cat === 2) &&
                   (phase === "intro" ? (
                     <>
                       <p>
-                        {t(
-                          "Jawab soalan dengan kuat dalam 10 saat.",
-                          "Answer out loud in 10 seconds.",
-                        )}
-                      </p>
-                      {button(begin, t("Lihat soalan", "Show question"))}
-                    </>
-                  ) : (
-                    <>
-                      <p>{quiz[id][l]}</p>
-                      {phase === "judge" && (
-                        <>
-                          <div className="answer">
-                            {t("Contoh jawapan", "Suggested answer")}
-                            <br />
-                            {quiz[id][2 + l]}
-                          </div>
-                          {judge}
-                        </>
-                      )}
-                    </>
-                  ))}
-                {cat === 2 &&
-                  !result &&
-                  (phase === "intro" ? (
-                    <>
-                      <p>
-                        {t(
-                          "Rakan sepasukan, pandang tempat lain!",
-                          "Teammates, look away!",
-                        )}
-                      </p>
-                      {button(
-                        () => setPhase("secret"),
-                        t("Lihat aksi rahsia", "Reveal secret action"),
-                        <Eye />,
-                      )}
-                    </>
-                  ) : phase === "secret" ? (
-                    <>
-                      <p>{acts[id][l]}</p>
-                      {button(
-                        begin,
-                        t(
-                          "Sorok & mula · 20 saat",
-                          "Hide & start · 20 seconds",
-                        ),
-                        <EyeOff />,
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <p>
-                        {playing
+                        {cat === 1
                           ? t(
-                              "Lakonkan tanpa bersuara. Pasukan anda perlu teka!",
-                              "Act without speaking. Teammates, guess!",
+                              "Tekan 2 mesej yang menunjukkan tanda penipuan. Kemudian tekan Semak.",
+                              "Flag the 2 messages that show signs of a scam. Then tap Check.",
                             )
-                          : acts[id][l]}
+                          : t(
+                              "Semua akses dihidupkan. Matikan akses yang tidak diperlukan untuk tugas ini, kemudian simpan.",
+                              "All permissions are on. Switch off anything the task doesn’t need, then save.",
+                            )}
                       </p>
-                      {judge}
+                      {button(begin, t("Mula · 20 saat", "Start · 20 seconds"))}
                     </>
+                  ) : (
+                    <Challenge
+                      chat={cat === 1}
+                      id={id}
+                      l={l}
+                      result={result}
+                      tap={() => tone(710)}
+                      submit={(ok) =>
+                        award(ok && Date.now() < end.current ? 1 : -1)
+                      }
+                    />
                   ))}
                 {cat === 3 && !result && (
                   <>
@@ -599,7 +541,12 @@ function App() {
                     )}
                     <p>
                       {reward === -1
-                        ? t("Cubaan yang baik! +0 mata", "Good try! +0 points")
+                        ? time === 0
+                          ? t("Masa tamat! +0 mata", "Time’s up! +0 points")
+                          : t(
+                              "Cubaan yang baik! +0 mata",
+                              "Good try! +0 points",
+                            )
                         : rewards[reward]}
                     </p>
                     {button(

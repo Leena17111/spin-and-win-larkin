@@ -18,18 +18,18 @@ export function Icon({ n }: { n: number }) {
         </>
       ) : n === 1 ? (
         <>
-          <path fill="#ffcf55" d="M4 -34L-25 4H-5L-12 33L26 -10H6L17 -34Z" />
-          <path d="M-27 -20L-34 -25M24 16L31 22" stroke="white" />
+          <path fill="#fff" d="M-31 -25H30V16H-3L-21 32V16H-31Z" />
+          <path d="M0 -15V-4M0 6V7" strokeWidth="7" stroke="#bd3126" />
         </>
       ) : n === 2 ? (
         <>
-          <path fill="#ff786b" d="M-31 -25Q-10 -16 10 -30L12 -5Q-2 34 -25 5Z" />
           <path
-            d="M-24 -12L-18 -10M-13 -10L-7 -13M-18 3Q-13 -4 -7 2"
+            d="M-16 0V-15A16 16 0 0 1 16 -15V0"
             fill="none"
+            strokeWidth="8"
           />
-          <path fill="#ffcf55" d="M-6 -6Q14 2 34 -12L32 10Q19 47 -2 17Z" />
-          <path d="M1 7L7 7M20 5L25 3M8 16Q15 22 21 14" fill="none" />
+          <rect x="-25" y="-7" width="50" height="38" rx="8" fill="#79f1df" />
+          <path d="M-11 10L-3 19L12 4" fill="none" strokeWidth="6" />
         </>
       ) : (
         <Gift />

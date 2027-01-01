@@ -1,149 +1,140 @@
-export const quiz = [
-  [
-    "Sebut tiga perkara yang mesti dirahsiakan.",
-    "Name three things to keep private.",
-    "Kata laluan, PIN dan OTP.",
-    "Passwords, PINs and one-time codes.",
-  ],
-  [
-    "Sebut dua tanda penipuan.",
-    "Name two signs of a scam.",
-    "Desakan supaya bertindak segera dan janji hadiah lumayan.",
-    "Pressure to act fast and promises of huge prizes.",
-  ],
-  [
-    "Pemanggil minta OTP. Apa tindakan anda?",
-    "A caller asks for your OTP. What do you do?",
-    "Rahsiakan kod dan tamatkan panggilan.",
-    "Keep the code secret and hang up.",
-  ],
-  [
-    "Beri dua cara melindungi telefon.",
-    "Give two ways to protect a phone.",
-    "Kunci skrin dan kemas kini perisian.",
-    "Lock the screen and update the software.",
-  ],
-  [
-    "Kawan guna nombor baharu untuk minta wang. Bagaimana nak semak?",
-    "A friend asks for money from a new number. How do you check?",
-    "Hubungi kawan itu melalui nombor yang biasa digunakan.",
-    "Call your friend on their usual number.",
-  ],
-  [
-    "Kenapa perlu guna kata laluan berbeza?",
-    "Why use different passwords?",
-    "Jika satu bocor, akaun lain masih terlindung.",
-    "One leak won’t expose your other accounts.",
-  ],
-  [
-    "Apa yang perlu dibuat selepas guna akaun di komputer awam?",
-    "What should you do after using an account on a public computer?",
-    "Log keluar dan jangan simpan kata laluan.",
-    "Sign out and never save the password.",
-  ],
-  [
-    "Menang hadiah tapi kena bayar dulu. Apa tindakan anda?",
-    "You won a prize but must pay first. What do you do?",
-    "Jangan bayar. Semak dengan penganjur sebenar.",
-    "Don’t pay. Check with the real organiser.",
-  ],
-  [
-    "Sebut dua maklumat yang perlu ditutup dalam gambar bungkusan.",
-    "Name two things to cover in a parcel photo.",
-    "Alamat rumah dan nombor telefon.",
-    "Home address and phone number.",
-  ],
-  [
-    "Apa bahaya berkongsi lokasi secara langsung dengan orang ramai?",
-    "Why is sharing your live location publicly risky?",
-    "Orang asing boleh menjejaki anda.",
-    "Strangers can track you.",
-  ],
-  [
-    "Di mana boleh dapatkan aplikasi dengan lebih selamat?",
-    "Where is a safer place to get apps?",
-    "Di gedung aplikasi rasmi. Semak nama penerbit.",
-    "Use an official app store and check the publisher.",
-  ],
-  [
-    "Apa perlu dibuat jika tersalah pindah wang kepada penipu?",
-    "What if you sent money to a scammer?",
-    "Segera hubungi bank atau NSRC di 997.",
-    "Immediately call your bank or NSRC at 997.",
-  ],
-  [
-    "Kenapa perlu aktifkan pengesahan dua faktor?",
-    "Why turn on two-factor authentication?",
-    "Ia menambah satu lagi langkah keselamatan semasa log masuk.",
-    "It adds a second check when you sign in.",
-  ],
-  [
-    "Anda terima pautan bank melalui SMS. Bagaimana nak semak baki?",
-    "A text contains a bank link. How should you check your balance?",
-    "Buka aplikasi bank sendiri. Abaikan pautan itu.",
-    "Open your banking app directly. Ignore the link.",
-  ],
-  [
-    "Sebut dua benda yang tak patut ada dalam swafoto awam.",
-    "Name two things to keep out of a public selfie.",
-    "Kad pengenalan dan pas masuk pesawat.",
-    "Your ID card and boarding pass.",
-  ],
-  [
-    "Bolehkah suara yang dikenali memperdaya anda? Kenapa?",
-    "Can a familiar voice in a message fool you? Why?",
-    "Ya, AI boleh meniru suara. Semak melalui saluran lain.",
-    "Yes, AI can copy voices. Verify another way.",
-  ],
+// Each conversation has four messages followed by a safety tip.
+export const chats = [
+  {
+    sender: "Bank Awan",
+    flags: [1, 3],
+    lines: [
+      ["Selamat pagi.", "Good morning."],
+      ["Akaun dibekukan dalam 2 minit!", "Account freezes in 2 minutes!"],
+      ["Ini mesej khidmat pelanggan.", "This is customer support."],
+      ["Balas dengan kod OTP anda.", "Reply with your OTP."],
+      [
+        "Jangan beri OTP walaupun didesak. Hubungi bank sendiri.",
+        "Don’t let pressure rush you into sharing an OTP. Call the bank directly.",
+      ],
+    ],
+  },
+  {
+    sender: "Pos Kilat",
+    flags: [0, 2],
+    lines: [
+      ["Pasang fail Jejak.apk ini.", "Install this Track.apk file."],
+      ["Bungkusan anda di Johor Bahru.", "Your parcel is in Johor Bahru."],
+      ["Matikan perlindungan telefon dulu.", "Disable phone protection first."],
+      ["Penghantaran pada hari Isnin.", "Delivery is on Monday."],
+      [
+        "Jangan pasang fail daripada mesej atau matikan perlindungan.",
+        "Never install files from unexpected chats or disable protection.",
+      ],
+    ],
+  },
+  {
+    sender: "Kak Mira",
+    flags: [1, 2],
+    lines: [
+      ["Dik, ini kakak.", "Hey, it’s your sister."],
+      ["Jangan telefon untuk semak!", "Don’t call to check!"],
+      ["Hantar RM300 sekarang juga!", "Send RM300 immediately!"],
+      ["Kakak di kedai.", "I’m at the shop."],
+      [
+        "Desakan dan larangan menelefon mencurigakan. Hubungi nombor biasa kakak.",
+        "Urgency and blocking checks are red flags. Call her usual number.",
+      ],
+    ],
+  },
+  {
+    sender: "Mega Bonus",
+    flags: [0, 3],
+    lines: [
+      [
+        "Tak masuk pertandingan pun menang RM500!",
+        "You won RM500 without entering!",
+      ],
+      ["Acara kami pada hari Sabtu.", "Our event is on Saturday."],
+      ["Ini pasukan promosi.", "This is the promotions team."],
+      ["Bayar RM50 untuk tebus hadiah.", "Pay RM50 to claim your prize."],
+      [
+        "Hadiah tanpa penyertaan dan bayaran awal ialah tanda penipuan.",
+        "An unexpected prize and an upfront fee are warning signs.",
+      ],
+    ],
+  },
+  {
+    sender: "Kerja Ceria",
+    flags: [2, 3],
+    lines: [
+      ["Kami mencari pekerja sambilan.", "We’re hiring part-time staff."],
+      ["Waktu kerja fleksibel.", "Working hours are flexible."],
+      ["RM900 untuk satu tanda suka!", "RM900 for one like!"],
+      ["Bayar deposit sebelum mula.", "Pay a deposit before starting."],
+      [
+        "Elakkan kerja yang menjanjikan gaji melampau atau meminta deposit.",
+        "Avoid jobs promising extreme pay or asking for deposits.",
+      ],
+    ],
+  },
+  {
+    sender: "Kedai Ria",
+    flags: [0, 1],
+    lines: [
+      ["Rahsiakan hal ini daripada bank!", "Keep this secret from your bank!"],
+      [
+        "Hantar gambar depan dan belakang kad bank.",
+        "Send photos of both sides of your bank card.",
+      ],
+      ["Pesanan anda berwarna biru.", "Your order is blue."],
+      ["Kami buka hingga jam enam.", "We’re open until six."],
+      [
+        "Jangan kongsi gambar kad. Permintaan merahsiakan urusan daripada bank mencurigakan.",
+        "Keep card photos private. A seller should never demand secrecy from your bank.",
+      ],
+    ],
+  },
 ];
-export const acts = [
-  [
-    "Terlupa kata laluan buat kali kelima",
-    "Forgetting your password for the fifth time",
-  ],
-  [
-    "Terima panggilan penipu dan terus letak telefon",
-    "Getting a scam call and hanging up",
-  ],
-  [
-    "Cari telefon yang ada dalam tangan sendiri",
-    "Looking for the phone already in your hand",
-  ],
-  ["Berswafoto dengan gaya paling kelakar", "Taking a ridiculous selfie"],
-  ["Berlagak seperti penggodam dalam filem", "Pretending to be a movie hacker"],
-  [
-    "Seronok menang loteri, rupanya kena tipu",
-    "Winning the lottery then realising it’s a scam",
-  ],
-  [
-    "Cuba buka kunci telefon dengan muka mengantuk",
-    "Trying to unlock a phone with a sleepy face",
-  ],
-  [
-    "Lindungi PIN daripada orang yang mengintai",
-    "Hiding your PIN from someone peeking",
-  ],
-  [
-    "Cari isyarat Wi-Fi di setiap sudut bilik",
-    "Hunting for Wi-Fi in every corner",
-  ],
-  [
-    "Telefon terjatuh atas muka semasa baring",
-    "Dropping your phone on your face in bed",
-  ],
-  [
-    "Panik apabila bateri tinggal satu peratus",
-    "Panicking at one percent battery",
-  ],
-  ["Beku semasa panggilan video", "Freezing on a video call"],
-  ["Cuba imbas kod QR yang terlalu kecil", "Trying to scan a tiny QR code"],
-  [
-    "Buka kunci telefon dengan jari yang basah",
-    "Unlocking a phone with a wet finger",
-  ],
-  [
-    "Terkejut kamera masih hidup semasa menari",
-    "Realising the camera is on while dancing",
-  ],
-  ["Tunggu kod OTP yang tak sampai-sampai", "Waiting forever for an OTP"],
+export const permissions = [
+  ["Kamera", "Camera"],
+  ["Mikrofon", "Microphone"],
+  ["Lokasi", "Location"],
+  ["Kenalan", "Contacts"],
+];
+export const apps = [
+  {
+    title: "SnapCat",
+    task: ["Ambil swafoto tanpa bunyi.", "Take a silent selfie."],
+    allow: [0],
+  },
+  {
+    title: "Suara",
+    task: ["Rakam nota suara sahaja.", "Record a voice memo only."],
+    allow: [1],
+  },
+  {
+    title: "Jom Jalan",
+    task: [
+      "Cari kedudukan GPS anda pada peta.",
+      "Find your GPS position on a map.",
+    ],
+    allow: [2],
+  },
+  {
+    title: "VideoKita",
+    task: ["Rakam video dengan suara anda.", "Record a video with your voice."],
+    allow: [0, 1],
+  },
+  {
+    title: "Eagle Chat",
+    task: [
+      "Panggil semua kenalan melalui audio menggunakan senarai telefon.",
+      "Start an audio call with everyone in your phone’s contact list.",
+    ],
+    allow: [1, 3],
+  },
+  {
+    title: "JejakFoto",
+    task: [
+      "Ambil foto dan tambah lokasi GPS semasa.",
+      "Take a photo and tag your current GPS location.",
+    ],
+    allow: [0, 2],
+  },
 ];
